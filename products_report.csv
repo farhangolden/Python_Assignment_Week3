@@ -1,0 +1,6 @@
+Product ID,Name,Category,Price,Stock,Reorder Level
+101,Lunch Box,Stationary,500.0,5,5
+102,Mouse,Accessories,350.0,10,5
+103,Rice,Grocery,60.0,30,10
+104,Shampoo,Personal Care,120.0,10,5
+105,Tooth Paste,Personal Care,85.0,10,5

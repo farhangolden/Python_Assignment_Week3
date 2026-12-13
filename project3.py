@@ -277,7 +277,6 @@ def add_to_cart():
         print("Product Not Found!")
     db.close()
 
-
 def display_cart():
 
     db=connect_db()
@@ -473,9 +472,35 @@ def sales_report():
 
     db.close()
 
+def export_sales_csv():
+
+    db=connect_db()
+    cursor=db.cursor()
+
+    cursor.execute("SELECT * FROM sales")
+    records=cursor.fetchall()
+
+    if not records:
+        print("No Sales Data Found!")
+        db.close()
+        return
+    with open("sales_report.csv","w",newline="") as file:
+        writer=csv.writer(file)
+        writer.writerow([
+            "Sale ID",
+            "Sale Date",
+            "Customer Name",
+            "Subtotal",
+            "Discount",
+            "Total"
+        ])
+        writer.writerows(records)
+
+    print("Sales Report Exported Successfully!")
+    print("File Name:sales_report.csv")
+    db.close()
 
 def low_stock_report():
-
     db=connect_db()
     cursor=db.cursor()
     cursor.execute("""
@@ -495,7 +520,30 @@ def low_stock_report():
             print("Stock:",p[4])
             print("Reorder Level:",p[5])
             print("-------------------------")
+    db.close()
 
+def export_products_csv():
+
+    db=connect_db()
+    cursor=db.cursor()
+
+    cursor.execute("SELECT * FROM products")
+    records=cursor.fetchall()
+
+    if not records:
+        print("No Products Found!")
+        db.close()
+        return
+
+    with open("products_report.csv","w",newline="") as file:
+        writer=csv.writer(file)
+        writer.writerow([
+            "Product ID","Name","Category",
+            "Price","Stock","Reorder Level"
+        ])
+        writer.writerows(records)
+
+    print("Products CSV Exported Successfully!")
     db.close()
 
 while True:
@@ -509,8 +557,10 @@ while True:
     print("7.Generate Invoice")
     print("8.Show Invoice")
     print("9.Sales Report")
-    print("10.Low Stock Report")
-    print("11.Exit")
+    print("10.Export Sales Report")
+    print("11.Export Products CSV")
+    print("12.Low Stock Report")
+    print("13.Exit")
 
     choice=input("Enter Your Choice: ")
 
@@ -533,8 +583,12 @@ while True:
     elif choice=="9":
         sales_report()
     elif choice=="10":
-        low_stock_report()
+        export_sales_csv()
     elif choice=="11":
+        export_products_csv()
+    elif choice=="12":
+        low_stock_report()
+    elif choice=="13":
         print("Thank You!")
         break
     else:
